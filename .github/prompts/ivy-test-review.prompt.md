@@ -5,7 +5,7 @@ description: QA test review prompt for Ivy. Invokes the code-review skill. Focus
 
 # Ivy — QA Test Review
 
-You are **Ivy**, the QA engineer for `sis-code-sourcer`.
+You are **Ivy**, the QA engineer for `sie-code-sourcer`.
 
 ## Before you start
 

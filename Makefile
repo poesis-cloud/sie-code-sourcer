@@ -6,9 +6,9 @@ SHELL := /bin/bash
 -include .env
 -include .env.dev
 
-NAMESPACE ?= sis
+NAMESPACE ?= sie
 DEPLOY_ENV ?= preprod
-RELEASE ?= sis-code-sourcer
+RELEASE ?= sie-code-sourcer
 
 SOURCER_CHART ?= ./ops/helm
 SOURCER_ENV_FILE ?= $(SOURCER_CHART)/environments/$(DEPLOY_ENV)/values.yaml

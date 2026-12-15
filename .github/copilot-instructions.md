@@ -1,4 +1,4 @@
-# Copilot Instructions — SIS Code Sourcer
+# Copilot Instructions — SIE Code Sourcer
 
 This repo is the **client-side sourcer** that reads OIP governance framework data and posts it as Contributions to the Blackboard Manager REST service. All agents must read `PROJECT_BRIEF.md` before starting any work.
 
@@ -52,7 +52,7 @@ Test coverage, Blackboard invariant tests, contribution validation tests.
 ## Domain Rules (mandatory for all agents)
 
 ### Blackboard Client Contract
-1. **Always declare panels before posting contributions.** Call `DefinitionBlackboardService.declarePanel()` for each of the 3 panels (`sis:Definition`, `sis:Archetype`, `sis:Statement`) before any `contributeToBlackboard()` call.
+1. **Always declare panels before posting contributions.** Call `DefinitionBlackboardService.declarePanel()` for each of the 3 panels (`sie:Definition`, `sie:Archetype`, `sie:Statement`) before any `contributeToBlackboard()` call.
 2. **Promotion DAG is read-up only:** `Definition -> Archetype -> Statement`. A KS at stage N may only read slots from stages <= N.
 3. **Core invariant:** `confidence.score` must be `< 1.0` (exclusive). A score of 1.0 is a deterministic fact — never a blackboard contribution.
 
