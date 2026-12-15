@@ -1,6 +1,6 @@
-# SIS Code Sourcer (`sis/sis-code-sourcer`)
+# SIE Code Sourcer (`sie/sie-code-sourcer`)
 
-[![CI](https://github.com/poesis-cloud/sis-code-sourcer/actions/workflows/ci.yaml/badge.svg)](https://github.com/poesis-cloud/sis-code-sourcer/actions/workflows/ci.yaml)
+[![CI](https://github.com/poesis-cloud/sie-code-sourcer/actions/workflows/ci.yaml/badge.svg)](https://github.com/poesis-cloud/sie-code-sourcer/actions/workflows/ci.yaml)
 [![Version](https://img.shields.io/badge/version-0.0-lightgrey)](https://docs.poesis.cloud/milestones/)
 [![Coverage gate](https://img.shields.io/badge/JaCoCo-%E2%89%A595%25%20instruction%20coverage%20enforced-brightgreen)](pom.xml)
 [![Java](https://img.shields.io/badge/Java-21-orange)](pom.xml)
@@ -9,9 +9,9 @@
 
 A **client sourcer** that turns a code repository (an IT system's
 source tree) into GSM contributions posted to a Definition Blackboard hosted by
-SIS Blackboard Manager.
+SIE Blackboard Manager.
 Runs as a single-JVM client process and speaks REST to the
-[Blackboard Manager](../../sis/sis-blackboard-manager/).
+[Blackboard Manager](../../sie/sie-blackboard-manager/).
 
 This document is **design-time** only.
 
@@ -98,9 +98,9 @@ For each subject S in
 
 | KS                     | Writes blackboard slot         | Embedded non-deterministic selection                                                                                                       |
 | ---------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `S`​`IdentificationKs` | `sis:Definition.S`​`Identity` | Subject-specific (Leiden for Structure; taint-reach for Effector/Receptor/Interaction; structural heuristics for Mechanism/DataArchetype). |
-| `S`​`ArchetypingKs`    | `sis:Archetype.S`​`Archetype` | Archetype-fit scoring against the archetype catalogue, via `MappingService`.                                                               |
-| `S`​`StatementKs`      | `sis:Statement.S`​`Statement` | Optional LLM-driven shaping via `InferenceService`.                                                                                        |
+| `S`​`IdentificationKs` | `sie:Definition.S`​`Identity` | Subject-specific (Leiden for Structure; taint-reach for Effector/Receptor/Interaction; structural heuristics for Mechanism/DataArchetype). |
+| `S`​`ArchetypingKs`    | `sie:Archetype.S`​`Archetype` | Archetype-fit scoring against the archetype catalogue, via `MappingService`.                                                               |
+| `S`​`StatementKs`      | `sie:Statement.S`​`Statement` | Optional LLM-driven shaping via `InferenceService`.                                                                                        |
 
 **What Identification does that Archetyping does not.**
 Identification answers _"is there a GSM subject of type S here at
@@ -114,7 +114,7 @@ for each (false positive vs. wrong archetype binding).
 ## Repository layout
 
 ```
-sis/sis-code-sourcer/
+sie/sie-code-sourcer/
   README.md                  (this file)
   def/
     components.puml          (CD - 4 packages: KS contract / Services / KSs / Blackboard)
@@ -138,9 +138,9 @@ one per GSM subject:
 
 | Panel             | Stage semantics                                                         | Slots (one per subject)                                                                                                                |
 | ----------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `sis:Definition` | Candidate identification: "this thing is a candidate `<Subject>`"       | `StructureIdentity`, `MechanismIdentity`, `DataArchetypeIdentity`, `EffectorIdentity`, `ReceptorIdentity`, `InteractionIdentity`       |
-| `sis:Archetype`  | Archetype match: "this candidate matches a known `<Subject>` archetype" | `StructureArchetype`, `MechanismArchetype`, `DataArchetypeArchetype`, `EffectorArchetype`, `ReceptorArchetype`, `InteractionArchetype` |
-| `sis:Statement`  | Draft GSM Statement: "here is the materialized statement"               | `StructureStatement`, `MechanismStatement`, `DataArchetypeStatement`, `EffectorStatement`, `ReceptorStatement`, `InteractionStatement` |
+| `sie:Definition` | Candidate identification: "this thing is a candidate `<Subject>`"       | `StructureIdentity`, `MechanismIdentity`, `DataArchetypeIdentity`, `EffectorIdentity`, `ReceptorIdentity`, `InteractionIdentity`       |
+| `sie:Archetype`  | Archetype match: "this candidate matches a known `<Subject>` archetype" | `StructureArchetype`, `MechanismArchetype`, `DataArchetypeArchetype`, `EffectorArchetype`, `ReceptorArchetype`, `InteractionArchetype` |
+| `sie:Statement`  | Draft GSM Statement: "here is the materialized statement"               | `StructureStatement`, `MechanismStatement`, `DataArchetypeStatement`, `EffectorStatement`, `ReceptorStatement`, `InteractionStatement` |
 
 **Subjects** (6, mapped to GSM primitives):
 
@@ -238,8 +238,8 @@ The authoritative skill for the REST architecture is
 
 ## See also
 
-- Blackboard service: [sis/sis-blackboard-manager/](../../sis/sis-blackboard-manager/)
-- Service component diagram: [component.puml](../../sis/sis-blackboard-manager/def/blackboard/component.puml)
+- Blackboard service: [sie/sie-blackboard-manager/](../../sie/sie-blackboard-manager/)
+- Service component diagram: [component.puml](../../sie/sie-blackboard-manager/def/blackboard/component.puml)
 - Components (this sourcer): [components.puml](def/components.puml)
 - Sourcing workflow: [sourcing-workflow.puml](def/sourcing-workflow.puml)
 

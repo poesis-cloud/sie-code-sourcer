@@ -1,4 +1,4 @@
-# SIS Code Sourcer — deployables
+# SIE Code Sourcer — deployables
 
 This folder contains ops/runtime assets for the sourcer client process.
 
@@ -19,10 +19,10 @@ Each environment file is self-contained and carries the chart defaults for that 
 Recommended deploy command:
 
 ```bash
-helm upgrade --install sis-code-sourcer \
-  sis/sis-code-sourcer/ops/helm \
-  -n sis --create-namespace \
-  -f sis/sis-code-sourcer/ops/helm/environments/preprod/values.yaml \
+helm upgrade --install sie-code-sourcer \
+  sie/sie-code-sourcer/ops/helm \
+  -n sie --create-namespace \
+  -f sie/sie-code-sourcer/ops/helm/environments/preprod/values.yaml \
   --set-string secrets.OAUTH2_CLIENT_SECRET="$OAUTH2_CLIENT_SECRET"
 ```
 
@@ -37,8 +37,8 @@ Schema validation:
 - Validate before deploy:
 
 ```bash
-helm lint sis/sis-code-sourcer/ops/helm \
-  -f sis/sis-code-sourcer/ops/helm/environments/preprod/values.yaml \
+helm lint sie/sie-code-sourcer/ops/helm \
+  -f sie/sie-code-sourcer/ops/helm/environments/preprod/values.yaml \
   --set-string secrets.OAUTH2_CLIENT_SECRET=dummy
 ```
 
@@ -47,7 +47,7 @@ helm lint sis/sis-code-sourcer/ops/helm \
 Run the sourcer locally (talks to a Blackboard Manager reachable at `BLACKBOARD_BASE_URL`):
 
 ```bash
-cd sis/sis-code-sourcer && make run-api
+cd sie/sie-code-sourcer && make run-api
 ```
 
 `make dev-up` performs an in-cluster install of the sourcer using `environments/dev/values.yaml`. Bringing up its

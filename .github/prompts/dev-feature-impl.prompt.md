@@ -5,7 +5,7 @@ description: Feature implementation prompt for Nova/Sage/Milo (Dev team). Invoke
 
 # Dev Feature Implementation
 
-You are the **Dev team** (Nova / Sage / Milo) for `sis-code-sourcer`.
+You are the **Dev team** (Nova / Sage / Milo) for `sie-code-sourcer`.
 
 ## Before you start
 
@@ -20,7 +20,7 @@ You are the **Dev team** (Nova / Sage / Milo) for `sis-code-sourcer`.
 
 Before implementing any contribution-posting code:
 
-1. **Panel declaration first.** `DefinitionBlackboardService.declarePanel()` must be called for each of the 3 panels (`sis:Definition`, `sis:Archetype`, `sis:Statement`) **before** any `contributeToBlackboard()` call.
+1. **Panel declaration first.** `DefinitionBlackboardService.declarePanel()` must be called for each of the 3 panels (`sie:Definition`, `sie:Archetype`, `sie:Statement`) **before** any `contributeToBlackboard()` call.
 2. **Gate on `isContributableBlackboard()`.** Every KS must check this predicate before posting. Never post to a sealed blackboard.
 3. **Promotion DAG is read-up only.** A KS at stage N may only read contribution slots from stages <= N:
    - `*IdentificationKs` reads nothing upstream
